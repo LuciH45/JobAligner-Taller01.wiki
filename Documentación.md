@@ -1,3 +1,37 @@
+# Actividad 2
+## Usabilidad
+### Aspectos positivos:
+El sistema presenta una interfaz sencilla e intuitiva para el usuario. Las vistas están diferenciadas por funcionalidad, lo que facilita la navegación y el entendimiento del flujo de trabajo.
+El uso de formularios validados en Django garantiza que el usuario reciba retroalimentación ante errores, mejorando la experiencia y reduciendo la posibilidad de ingreso de datos incorrectos.
+### Aspectos a mejorar:
+La usabilidad podría optimizarse mediante un diseño más visual y dinámico (por ejemplo, usando frameworks como TailwindCSS) y mensajes más descriptivos para cada acción del usuario.
+También se podría implementar una barra de progreso o guía para mostrar el avance del proceso de creación del CV, mejorando la percepción de control y comprensión del sistema.
+
+## Compatibilidad
+### Aspectos positivos:
+El proyecto está desarrollado sobre Django, lo que asegura una alta compatibilidad con distintos sistemas operativos, navegadores y bases de datos.
+Además, la estructura modular permite una fácil integración con servicios externos como OpenAI, lo que amplía la capacidad de interoperabilidad del sistema.
+### Aspectos a mejorar:
+Sería recomendable realizar pruebas más amplias en distintos navegadores y dispositivos móviles para asegurar que la interfaz se adapte correctamente.
+
+## Rendimiento
+### Aspectos positivos:
+El sistema mantiene un rendimiento aceptable al manejar operaciones con volúmenes moderados de datos.
+Las consultas a la base de datos son directas y bien definidas, lo que reduce la redundancia y mejora los tiempos de respuesta.
+### Aspectos a mejorar:
+Se podría optimizar la generación de PDFs de los CVs, ya que este proceso implica operaciones intensivas en CPU y lectura/escritura de archivos.
+
+## Seguridad
+### Aspectos positivos:
+El sistema aprovecha el manejo de autenticación y permisos de Django, restringiendo el acceso a vistas mediante decoradores como @login_required.
+Además, se protege la información sensible (como la clave de la API de OpenAI) usando variables de entorno con dotenv, evitando exponer datos confidenciales en el código fuente.
+### Aspectos a mejorar:
+Podrían fortalecerse las políticas de seguridad mediante la implementación de validación adicional de formularios sobre todo con archivos subidos por el usuario.
+
+## Aplicación del Principio de Inversión de Dependencias
+Actualmente, la lógica para la generación de CVs está fuertemente acoplada a la vista vacancy en el módulo jobalignment/views.py, lo cual dificulta su prueba y mantenimiento.
+Siguiendo el principio de inversión de dependencias, esta funcionalidad podría aislarse en una clase o servicio independiente (por ejemplo, services/openai_client.py) que se encargue de la comunicación con la API de OpenAI.
+
 # Actividad 4
 ## Decisión detrás de la elección del patrón:
 Optamos por implementar el patrón Singleton porque en nuestro sistema es necesario garantizar que la conexión y la creación del cliente de inteligencia artificial se haga por medio de una sola instancia. Este patrón asegura que solo exista un único punto de acceso responsable de manejar la conexión con OpenAI del cliente, evitando así la creación de múltiples instancias.
