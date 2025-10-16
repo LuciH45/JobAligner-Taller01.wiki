@@ -32,6 +32,21 @@ Podrían fortalecerse las políticas de seguridad mediante la implementación de
 Actualmente, la lógica para la generación de CVs está fuertemente acoplada a la vista vacancy en el módulo jobalignment/views.py, lo cual dificulta su prueba y mantenimiento.
 Siguiendo el principio de inversión de dependencias, esta funcionalidad podría aislarse en una clase o servicio independiente (por ejemplo, services/openai_client.py) que se encargue de la comunicación con la API de OpenAI.
 
+# Actividad 3: Inversión de Dependencias
+
+Se implementó el principio de inversión de dependencias en la integración con OpenAI:
+
+- Se creó la interfaz OpenAIClientInterface en Suggestions/ai.py.
+- La clase OpenAIConnection ahora implementa esta interfaz.
+- En Accounting/views.py, la función obtener_sugerencia_ai utiliza la interfaz para conectarse a OpenAI.
+- Esto permite desacoplar el código de la implementación concreta y facilita futuras pruebas o cambios de proveedor.
+
+Ejemplo de uso:
+
+python
+ai_client: OpenAIClientInterface = OpenAIConnection()
+response = ai_client.chat_completion(...)
+
 # Actividad 4
 ## Decisión detrás de la elección del patrón:
 Optamos por implementar el patrón Singleton porque en nuestro sistema es necesario garantizar que la conexión y la creación del cliente de inteligencia artificial se haga por medio de una sola instancia. Este patrón asegura que solo exista un único punto de acceso responsable de manejar la conexión con OpenAI del cliente, evitando así la creación de múltiples instancias.
